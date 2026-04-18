@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Formulir Identifikasi PBJ — SPN Polda Jatim</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/docx@9.4.1/build/index.umd.js"></script>
+<style>
+:root {
+  --navy: #0f2340;
+  --navy-mid: #1a3557;
+  --navy-light: #234a76;
+  --gold: #c8922a;
+  --gold-light: #e8b04a;
+  --gold-pale: #fdf3e0;
+  --surface: #f8f7f4;
+  --white: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --border: #e5e3de;
+  --border-mid: #d1cfc8;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.06);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--surface);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--navy);
+  color: white;
+  padding: 0;
+  border-bottom: 3px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 20px; height: 20px; }
+.header-text {}
+.header-title { font-size: 14px; font-weight: 600; color: white; letter-spacing: .01em; }
+.header-sub { font-size: 11px; color: rgba(255,255,255,.55); margin-top: 1px; }
+.header-badge {
+  margin-left: auto;
+  background: rgba(200,146,42,.15);
+  border: 1px solid rgba(200,146,42,.3);
+  color: var(--gold-light);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* MAIN LAYOUT */
+.main { max-width: 960px; margin: 0 auto; padding: 28px 24px 60px; }
+
+/* STEPS NAV */
+.steps-nav {
+  display: flex;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.step-btn {
+  flex: 1;
+  padding: 14px 8px;
+  text-align: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  transition: all .15s;
+  position: relative;
+}
+.step-btn:last-child { border-right: none; }
+.step-btn:hover { background: var(--surface); }
+.step-btn.active { background: var(--navy); }
+.step-btn.done { background: #f0fdf4; }
+.step-n {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 auto 5px;
+  line-height: 24px;
+}
+.step-btn.active .step-n { background: var(--gold); color: white; }
+.step-btn.done .step-n { background: #22c55e; color: white; }
+.step-label { font-size: 11px; color: var(--text-muted); display: block; }
+.step-btn.active .step-label { color: rgba(255,255,255,.75); }
+.step-btn.done .step-label { color: #16a34a; }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* CARD */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.card-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--gold-pale);
+  border: 1px solid #f0d89a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.card-title { font-size: 15px; font-weight: 600; }
+.card-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+/* FIELDS */
+.field { margin-bottom: 16px; }
+.field:last-child { margin-bottom: 0; }
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+label .req { color: #ef4444; margin-left: 2px; }
+input[type=text], input[type=number], input[type=date], input[type=month],
+select, textarea {
+  width: 100%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: white;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--navy-light);
+  box-shadow: 0 0 0 3px rgba(15,35,64,.08);
+}
+textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+@media(max-width:640px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+}
+
+/* ITEM LIST */
+.item-add-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 8px;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+@media(max-width:640px) {
+  .item-add-row { grid-template-columns: 1fr 1fr; }
+}
+.item-add-row input { margin: 0; }
+.item-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.item-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.item-name { font-weight: 500; flex: 1; }
+.item-qty { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-secondary); }
+.item-del {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color .12s, background .12s;
+}
+.item-del:hover { color: #ef4444; background: #fee2e2; }
+
+/* PAGU DISPLAY */
+.pagu-box {
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-top: 10px;
+  color: white;
+}
+.pagu-amount { font-size: 22px; font-weight: 600; color: var(--gold-light); font-family: 'DM Mono', monospace; }
+.pagu-words { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 4px; font-style: italic; }
+
+/* BUTTONS */
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-mid);
+  background: white;
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  text-decoration: none;
+}
+.btn:hover { background: var(--surface); border-color: var(--border-mid); }
+.btn-primary { background: var(--navy); border-color: var(--navy); color: white; }
+.btn-primary:hover { background: var(--navy-mid); border-color: var(--navy-mid); }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: white; }
+.btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.btn-success { background: #16a34a; border-color: #16a34a; color: white; }
+.btn-success:hover { background: #15803d; }
+.btn-sm { padding: 7px 12px; font-size: 12px; }
+.btn-add {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  justify-content: center;
+  background: var(--gold-pale);
+  border-color: #f0d89a;
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: 400;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+.btn-add:hover { background: #fdeec8; }
+
+/* PREVIEW */
+.preview-wrap {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.preview-header {
+  background: var(--navy);
+  color: white;
+  padding: 20px 24px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+.preview-instansi { font-size: 11px; opacity: .6; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+.preview-judul { font-size: 16px; font-weight: 600; letter-spacing: .01em; }
+.preview-badges { display: flex; gap: 6px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.pbadge {
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.pbadge-gold { background: rgba(200,146,42,.25); color: var(--gold-light); border: 1px solid rgba(200,146,42,.3); }
+.pbadge-white { background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.15); }
+.preview-body { padding: 20px 24px; }
+.psection { margin-bottom: 20px; }
+.psection-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--gold-pale);
+  border: 1px solid #f0d89a;
+  padding: 5px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+.prow {
+  display: grid;
+  grid-template-columns: 22px 190px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f3f2ef;
+  font-size: 13px;
+  align-items: flex-start;
+  line-height: 1.55;
+}
+.prow:last-child { border-bottom: none; }
+.pno { color: var(--text-muted); font-size: 11px; padding-top: 2px; }
+.pq { color: var(--text-secondary); }
+.pa { color: var(--text-primary); font-weight: 500; white-space: pre-wrap; }
+.pa-strong { color: var(--navy); font-size: 15px; font-weight: 600; }
+.pa-mono { font-family: 'DM Mono', monospace; font-size: 12px; }
+
+/* AI BOX */
+.ai-section { margin-top: 16px; }
+.ai-field {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 8px;
+}
+.ai-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ai-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+.ai-text { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+/* TTD */
+.ttd-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 13px;
+}
+.ttd-role { color: var(--text-muted); margin-bottom: 4px; }
+.ttd-label { font-weight: 600; color: var(--navy); }
+.ttd-space { height: 48px; border-bottom: 1px solid var(--text-primary); margin: 12px 20px; }
+.ttd-name { font-weight: 600; }
+.ttd-rank { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+/* INFO BOX */
+.info-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #1e40af;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+.warn-box {
+  background: var(--gold-pale);
+  border: 1px solid #f0d89a;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #92400e;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+/* API KEY SECTION */
+.api-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-top: 16px;
+}
+.api-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+.api-toggle-label { font-size: 13px; font-weight: 500; }
+.api-toggle-sub { font-size: 12px; color: var(--text-muted); }
+.api-input-wrap { margin-top: 10px; }
+
+/* FOOTER */
+.site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,.45);
+  text-align: center;
+  padding: 16px 24px;
+  font-size: 12px;
+  border-top: 3px solid var(--gold);
+}
+
+/* PRINT */
+@media print {
+  .site-header, .steps-nav, .btn-row, .api-section, .site-footer { display: none !important; }
+  .preview-wrap { box-shadow: none; border: none; }
+  .page { display: block !important; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="4" width="16" height="12" rx="2" stroke="white" stroke-width="1.5"/>
+        <line x1="5" y1="8" x2="15" y2="8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="5" y1="11" x2="12" y2="11" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <div class="header-title">Generator Formulir Identifikasi PBJ</div>
+      <div class="header-sub">Kepolisian Negara RI · Polda Jatim · SPN</div>
+    </div>
+    <div class="header-badge">T.A. 2026</div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- STEPS -->
+  <nav class="steps-nav" aria-label="Langkah pengisian">
+    <button class="step-btn active" onclick="goStep(1)">
+      <span class="step-n">1</span>
+      <span class="step-label">Identitas</span>
+    </button>
+    <button class="step-btn" onclick="goStep(2)">
+      <span class="step-n">2</span>
+      <span class="step-label">Spesifikasi</span>
+    </button>
+    <button class="step-btn" onclick="goStep(3)">
+      <span class="step-n">3</span>
+      <span class="step-label">Anggaran & Jadwal</span>
+    </button>
+    <button class="step-btn" onclick="goStep(4)">
+      <span class="step-n">4</span>
+      <span class="step-label">Preview & Unduh</span>
+    </button>
+  </nav>
+
+  <!-- PAGE 1: IDENTITAS -->
+  <div class="page active" id="page1">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="1" y="2" width="14" height="12" rx="2" stroke="#c8922a" stroke-width="1.5"/>
+            <line x1="4" y1="6" x2="12" y2="6" stroke="#c8922a" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="4" y1="9" x2="9" y2="9" stroke="#c8922a" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Identitas pengadaan</div>
+          <div class="card-sub">Data dasar paket yang akan diadakan</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Jenis pengadaan <span class="req">*</span></label>
+        <select id="jenis">
+          <option value="Barang">Barang</option>
+          <option value="Jasa Lainnya">Jasa Lainnya</option>
+          <option value="Jasa Konsultansi">Jasa Konsultansi</option>
+          <option value="Pekerjaan Konstruksi">Pekerjaan Konstruksi</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Nama paket pengadaan <span class="req">*</span></label>
+        <input type="text" id="nama" placeholder="cth: Pengadaan Kebutuhan Belanja Obat-Obatan Siswa Diktukba Polri...">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Kode RUP</label>
+          <input type="text" id="rup" placeholder="cth: 66635459">
+        </div>
+        <div class="field">
+          <label>Kode MAK RKA-KL</label>
+          <input type="text" id="mak" placeholder="cth: BD.3100.DBE.006.003.AV.521119">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Program</label>
+          <input type="text" id="program" placeholder="cth: Program Profesionalisme SDM Polri">
+        </div>
+        <div class="field">
+          <label>Kegiatan</label>
+          <input type="text" id="kegiatan" placeholder="cth: Pendidikan Pembentukan Bintara Polri">
+        </div>
+      </div>
+      <div class="field">
+        <label>Pihak pengguna / pengelola</label>
+        <input type="text" id="pengguna" placeholder="cth: Poliklinik / Tenaga Kesehatan SPN Polda Jatim">
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>E-Katalog LKPP</label>
+          <select id="ekatalog">
+            <option value="Ya">Ya — tersedia di E-Katalog (E-Purchasing)</option>
+            <option value="Tidak">Tidak — pengadaan langsung / tender</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tingkat prioritas</label>
+          <select id="prioritas">
+            <option value="Tinggi">Tinggi</option>
+            <option value="Sedang">Sedang</option>
+            <option value="Kecil">Kecil</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goStep(2)">
+          Lanjut ke Spesifikasi
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: SPESIFIKASI -->
+  <div class="page" id="page2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="6.5" stroke="#c8922a" stroke-width="1.5"/>
+            <path d="M5.5 8h5M8 5.5v5" stroke="#c8922a" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Spesifikasi barang / jasa</div>
+          <div class="card-sub">Tambahkan item-item yang akan diadakan satu per satu</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Fungsi / kegunaan pengadaan <span class="req">*</span></label>
+        <textarea id="fungsi" placeholder="Jelaskan tujuan dan manfaat pengadaan ini bagi unit kerja..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Tambah item spesifikasi</label>
+        <div class="item-add-row">
+          <div class="field" style="margin:0">
+            <input type="text" id="item-nama" placeholder="Nama item (cth: Amoxicillin 500mg)">
+          </div>
+          <div class="field" style="margin:0">
+            <input type="text" id="item-jumlah" placeholder="Jumlah (cth: 1.100)">
+          </div>
+          <div class="field" style="margin:0">
+            <input type="text" id="item-satuan" placeholder="Satuan">
+          </div>
+          <button class="btn btn-add" onclick="addItem()" title="Tambah item">+</button>
+        </div>
+        <div class="item-list" id="item-list"></div>
+        <div class="info-box" id="item-hint" style="display:none">
+          Tekan Enter atau klik + untuk menambah item. Anda bisa menambahkan sebanyak apapun item yang diperlukan.
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Persyaratan teknis / kualitas tambahan</label>
+        <textarea id="persyaratan" placeholder="cth: Masa kedaluwarsa minimal 12 bulan sejak pengiriman, kondisi baru dan tersegel, bersertifikat BPOM..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="goStep(1)">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Kembali
+        </button>
+        <button class="btn btn-primary" onclick="goStep(3)">
+          Lanjut ke Anggaran & Jadwal
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: ANGGARAN & JADWAL -->
+  <div class="page" id="page3">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="#c8922a" stroke-width="1.5"/>
+            <path d="M8 6.5v3M6.5 8h3" stroke="#c8922a" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Nilai pagu anggaran</div>
+          <div class="card-sub">Sesuai RKA-KL yang telah disetujui</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Nilai pagu anggaran (Rupiah) <span class="req">*</span></label>
+        <input type="number" id="pagu-raw" placeholder="Masukkan angka, cth: 50000000" oninput="updatePagu()" min="0">
+      </div>
+      <div class="pagu-box" id="pagu-box" style="display:none">
+        <div class="pagu-amount" id="pagu-display"></div>
+        <div class="pagu-words" id="pagu-terbilang"></div>
+      </div>
+
+      <div class="grid2" style="margin-top:16px">
+        <div class="field">
+          <label>Sumber dana</label>
+          <select id="sumber">
+            <option value="APBN T.A. 2026">APBN T.A. 2026</option>
+            <option value="APBD T.A. 2026">APBD T.A. 2026</option>
+            <option value="DIPA T.A. 2026">DIPA T.A. 2026</option>
+            <option value="PNBP T.A. 2026">PNBP T.A. 2026</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Metode pembayaran / jenis kontrak</label>
+          <select id="pembayaran">
+            <option value="Lump Sum (LS)">Lump Sum (LS)</option>
+            <option value="Harga Satuan">Harga Satuan</option>
+            <option value="Harga Satuan — 2 Termin">Harga Satuan — 2 Termin</option>
+            <option value="Termin">Termin</option>
+            <option value="Gabungan Lump Sum dan Harga Satuan">Gabungan Lump Sum & Harga Satuan</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="12" height="12" rx="2" stroke="#c8922a" stroke-width="1.5"/>
+            <path d="M5 1v2M11 1v2M2 6h12" stroke="#c8922a" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="5" y="8.5" width="2" height="2" rx=".5" fill="#c8922a"/>
+            <rect x="9" y="8.5" width="2" height="2" rx=".5" fill="#c8922a"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Jadwal pelaksanaan</div>
+          <div class="card-sub">Tanggal mulai s.d. selesai pekerjaan</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Tanggal mulai pelaksanaan</label>
+          <input type="date" id="tgl-mulai">
+        </div>
+        <div class="field">
+          <label>Tanggal selesai / serah terima</label>
+          <input type="date" id="tgl-selesai">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Rencana pemilihan penyedia (bulan)</label>
+          <input type="month" id="bln-pemilihan">
+        </div>
+        <div class="field">
+          <label>Rencana kontrak ditandatangani (bulan)</label>
+          <input type="month" id="bln-kontrak">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Lokasi pelaksanaan</label>
+          <input type="text" id="lokasi" value="SPN Polda Jatim, Kabupaten Mojokerto">
+        </div>
+        <div class="field">
+          <label>Pemilihan penyedia oleh</label>
+          <select id="pemilih">
+            <option value="Pejabat Pengadaan (PP)">Pejabat Pengadaan (PP)</option>
+            <option value="Pokja Pemilihan">Pokja Pemilihan</option>
+            <option value="Agen Pengadaan">Agen Pengadaan</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Catatan / keterangan tambahan</label>
+        <textarea id="catatan" rows="2" placeholder="Informasi tambahan jika ada..."></textarea>
+      </div>
+
+      <div class="api-section">
+        <div class="api-toggle" onclick="toggleApiInput()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#9ca3af" stroke-width="1.5"/><path d="M8 5v4M8 11v.5" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div>
+            <div class="api-toggle-label">Fitur AI narasi otomatis (opsional)</div>
+            <div class="api-toggle-sub">Masukkan Anthropic API key untuk mengisi narasi kolom-kolom teknis secara otomatis</div>
+          </div>
+        </div>
+        <div class="api-input-wrap" id="api-input-wrap" style="display:none">
+          <input type="password" id="api-key" placeholder="sk-ant-api03-...">
+          <div class="warn-box">
+            API key hanya disimpan sementara di browser Anda dan tidak dikirim ke server manapun selain Anthropic. Kosongkan kolom ini jika tidak ingin menggunakan fitur AI.
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="goStep(2)">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Kembali
+        </button>
+        <button class="btn btn-primary" onclick="generatePreview()">
+          Generate Preview Dokumen
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: PREVIEW -->
+  <div class="page" id="page4">
+    <div class="btn-row" style="margin-bottom:14px">
+      <button class="btn" onclick="goStep(3)">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Edit Data
+      </button>
+      <button class="btn btn-success" onclick="downloadDoc()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v7M4 7l3 3 3-3M2 11h10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Unduh Word (.docx)
+      </button>
+      <button class="btn btn-gold" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="4" width="10" height="7" rx="1" stroke="white" stroke-width="1.5"/><path d="M4 4V2h6v2M4 9h6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Cetak
+      </button>
+      <button class="btn" onclick="regenerateAI()" id="btn-regen" style="display:none">
+        Refresh Narasi AI
+      </button>
+    </div>
+
+    <div class="preview-wrap" id="preview-container"></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Generator Formulir Identifikasi PBJ · SPN Polda Jatim · Dibuat dengan bantuan Claude AI
+</footer>
+
+<script>
+let items = [];
+let aiNarasi = {};
+let currentStep = 1;
+
+// ==================== NAVIGASI ====================
+function goStep(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach((b, i) => {
+    b.classList.remove('active','done');
+    if (i+1 < n) b.classList.add('done');
+    if (i+1 === n) b.classList.add('active');
+  });
+  document.getElementById('page'+n).classList.add('active');
+  currentStep = n;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ==================== ITEM MANAGEMENT ====================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.target.id === 'item-nama' || e.target.id === 'item-jumlah' || e.target.id === 'item-satuan')) {
+    e.preventDefault();
+    addItem();
+  }
+});
+
+function addItem() {
+  const nama = document.getElementById('item-nama').value.trim();
+  const jumlah = document.getElementById('item-jumlah').value.trim();
+  const satuan = document.getElementById('item-satuan').value.trim();
+  if (!nama) { document.getElementById('item-nama').focus(); return; }
+  items.push({ nama, jumlah: jumlah||'—', satuan: satuan||'—' });
+  document.getElementById('item-nama').value = '';
+  document.getElementById('item-jumlah').value = '';
+  document.getElementById('item-satuan').value = '';
+  document.getElementById('item-nama').focus();
+  renderItems();
+}
+
+function removeItem(i) {
+  items.splice(i, 1);
+  renderItems();
+}
+
+function renderItems() {
+  const list = document.getElementById('item-list');
+  const hint = document.getElementById('item-hint');
+  if (!items.length) { list.innerHTML = ''; hint.style.display = 'none'; return; }
+  hint.style.display = 'block';
+  list.innerHTML = items.map((it, i) => `
+    <div class="item-row">
+      <div class="item-num">${i+1}</div>
+      <div class="item-name">${escHtml(it.nama)}</div>
+      <div class="item-qty">${escHtml(it.jumlah)} ${escHtml(it.satuan)}</div>
+      <button class="item-del" onclick="removeItem(${i})" title="Hapus item">&times;</button>
+    </div>
+  `).join('');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ==================== PAGU / TERBILANG ====================
+function updatePagu() {
+  const val = parseInt(document.getElementById('pagu-raw').value) || 0;
+  const box = document.getElementById('pagu-box');
+  if (!val) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  document.getElementById('pagu-display').textContent = 'Rp ' + val.toLocaleString('id-ID');
+  document.getElementById('pagu-terbilang').textContent = terbilang(val) + ' rupiah';
+}
+
+function terbilang(n) {
+  if (n === 0) return 'nol';
+  const satArr = ['', 'ribu', 'juta', 'miliar', 'triliun'];
+  const angArr = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan',
+    'sepuluh', 'sebelas', 'dua belas', 'tiga belas', 'empat belas', 'lima belas', 'enam belas',
+    'tujuh belas', 'delapan belas', 'sembilan belas'];
+  let groups = [], tmp = n;
+  while (tmp > 0) { groups.push(tmp % 1000); tmp = Math.floor(tmp / 1000); }
+  let result = '';
+  for (let i = groups.length - 1; i >= 0; i--) {
+    const g = groups[i];
+    if (!g) continue;
+    let s = '';
+    if (g >= 100) s += (g >= 200 ? angArr[Math.floor(g/100)] + ' ' : '') + 'seratus ';
+    const rem = g % 100;
+    if (rem > 0) {
+      if (rem < 20) s += (rem === 1 && i > 0 ? 'se' : angArr[rem]) + ' ';
+      else {
+        s += angArr[Math.floor(rem/10)] + ' puluh ';
+        if (rem % 10) s += angArr[rem % 10] + ' ';
+      }
+    }
+    result += s.trim() + (satArr[i] ? ' ' + satArr[i] : '') + ' ';
+  }
+  return result.trim();
+}
+
+// ==================== FORM DATA ====================
+function getFormData() {
+  const fmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'}) : '—';
+  const fmtMonth = m => m ? new Date(m + '-01').toLocaleDateString('id-ID', {month:'long',year:'numeric'}) : '—';
+  const pagu = parseInt(document.getElementById('pagu-raw').value) || 0;
+  return {
+    jenis: document.getElementById('jenis').value,
+    nama: document.getElementById('nama').value || '—',
+    rup: document.getElementById('rup').value || '—',
+    mak: document.getElementById('mak').value || '—',
+    program: document.getElementById('program').value || '—',
+    kegiatan: document.getElementById('kegiatan').value || '—',
+    pengguna: document.getElementById('pengguna').value || '—',
+    ekatalog: document.getElementById('ekatalog').value,
+    prioritas: document.getElementById('prioritas').value,
+    fungsi: document.getElementById('fungsi').value || '—',
+    persyaratan: document.getElementById('persyaratan').value || '—',
+    pagu, paguFmt: pagu ? 'Rp ' + pagu.toLocaleString('id-ID') : '—',
+    paguTerbilang: pagu ? terbilang(pagu) + ' rupiah' : '—',
+    sumber: document.getElementById('sumber').value,
+    pembayaran: document.getElementById('pembayaran').value,
+    tglMulai: fmtDate(document.getElementById('tgl-mulai').value),
+    tglSelesai: fmtDate(document.getElementById('tgl-selesai').value),
+    blnPemilihan: fmtMonth(document.getElementById('bln-pemilihan').value),
+    blnKontrak: fmtMonth(document.getElementById('bln-kontrak').value),
+    lokasi: document.getElementById('lokasi').value || 'SPN Polda Jatim, Kabupaten Mojokerto',
+    pemilih: document.getElementById('pemilih').value,
+    catatan: document.getElementById('catatan').value || '—',
+    apiKey: document.getElementById('api-key').value.trim(),
+    items,
+  };
+}
+
+// ==================== API KEY TOGGLE ====================
+function toggleApiInput() {
+  const wrap = document.getElementById('api-input-wrap');
+  wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== AI NARASI ====================
+async function callAI(prompt, apiKey) {
+  if (!apiKey) return null;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: 'claude-3-5-haiku-20241022',
+        max_tokens: 300,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    return data.content?.map(b => b.text || '').join('') || null;
+  } catch { return null; }
+}
+
+async function generateAINarasi(d) {
+  if (!d.apiKey) return {};
+  const itemStr = items.length ? items.map(it => `${it.nama} (${it.jumlah} ${it.satuan})`).join(', ') : '—';
+  const base = `Nama pengadaan: ${d.nama}. Jenis: ${d.jenis}. Fungsi: ${d.fungsi}. Item: ${itemStr}. Lokasi: ${d.lokasi}. Tulis narasi formal Bahasa Indonesia yang padat, 2-3 kalimat, langsung tanpa label atau preamble.`;
+  const [ruangLingkup, kondisiExisting, pasokan, aspekBerlanjut] = await Promise.all([
+    callAI('Buatkan narasi "Ruang lingkup kegiatan pekerjaan" untuk formulir identifikasi kebutuhan PBJ pemerintah. ' + base, d.apiKey),
+    callAI('Buatkan narasi "Kondisi barang/jasa yang telah tersedia" untuk formulir identifikasi kebutuhan PBJ pemerintah. ' + base, d.apiKey),
+    callAI('Buatkan narasi "Identifikasi pasokan/supply" untuk formulir identifikasi kebutuhan PBJ pemerintah. E-Katalog: ' + d.ekatalog + '. ' + base, d.apiKey),
+    callAI('Buatkan narasi "Aspek pengadaan berkelanjutan" (1 kalimat) untuk formulir identifikasi kebutuhan PBJ pemerintah. ' + base, d.apiKey),
+  ]);
+  return { ruangLingkup, kondisiExisting, pasokan, aspekBerlanjut };
+}
+
+// ==================== PREVIEW ====================
+function aiField(label, id, value) {
+  const isLoading = value === null;
+  return `
+    <div class="ai-field">
+      <div class="ai-field-label">
+        ${isLoading ? '<div class="ai-dot"></div>' : ''}
+        ${escHtml(label)}
+      </div>
+      <div class="ai-text" id="${id}">${isLoading ? '<em style="color:var(--text-muted)">Sedang dihasilkan AI...</em>' : escHtml(value || '—')}</div>
+    </div>
+  `;
+}
+
+function buildPreviewHTML(d, narasi) {
+  const isBarang = d.jenis === 'Barang';
+  const itemStr = items.length ? items.map((it,i) => `${i+1}. ${it.nama} — ${it.jumlah} ${it.satuan}`).join('\n') : '—';
+
+  const prow = (no, q, a, strong=false) => `
+    <div class="prow">
+      <div class="pno">${escHtml(no)}</div>
+      <div class="pq">${escHtml(q)}</div>
+      <div class="pa${strong?' pa-strong':''}">${escHtml(a)}</div>
+    </div>`;
+
+  const psection = (title, rows) => `
+    <div class="psection">
+      <div class="psection-title">${title}</div>
+      ${rows}
+    </div>`;
+
+  let sectionA = '';
+  if (isBarang) {
+    sectionA = psection('A. Identifikasi kebutuhan barang',
+      prow('1','Nama / jenis barang', d.nama, true) +
+      prow('2','Fungsi / kegunaan', d.fungsi) +
+      prow('3','Ukuran / kapasitas / spesifikasi', itemStr) +
+      prow('4','Jumlah barang yang diperlukan', items.length ? items.length + ' jenis item / 1 paket' : '—') +
+      prow('5','Waktu pemanfaatan barang', d.tglMulai + ' s.d. ' + d.tglSelesai) +
+      prow('6','Pihak pengguna / pengelola', d.pengguna) +
+      prow('7','Total perkiraan waktu pengadaan', d.tglMulai + ' s.d. ' + d.tglSelesai) +
+      prow('8','Terdapat di E-Katalog LKPP', d.ekatalog) +
+      prow('9','Tingkat prioritas', d.prioritas) +
+      prow('10','Perkiraan biaya', d.paguFmt + (d.pagu ? '\n(' + d.paguTerbilang + ')' : ''), true)
+    );
+  } else {
+    sectionA = psection('A. Identifikasi kebutuhan jasa',
+      prow('1','Nama / jenis jasa', d.nama, true) +
+      prow('2','Kebutuhan rutin tahunan', 'Ya') +
+      prow('3','Perkiraan masa pekerjaan', d.tglMulai + ' s.d. ' + d.tglSelesai) +
+      prow('4','Ruang lingkup kegiatan', narasi.ruangLingkup || d.fungsi) +
+      prow('5','Fungsi / kegunaan', d.fungsi) +
+      prow('6','Kompetensi / spesifikasi teknis', d.persyaratan) +
+      prow('7','Terdapat di E-Katalog LKPP', d.ekatalog) +
+      prow('8','Perkiraan total biaya', d.paguFmt + (d.pagu ? '\n(' + d.paguTerbilang + ')' : ''), true)
+    );
+  }
+
+  const sectionB = isBarang
+    ? psection('B. Menunjang tugas dan fungsi organisasi',
+        prow('11','Jumlah pegawai dalam unit kerja','Sesuai data kepegawaian aktif SPN Polda Jatim') +
+        prow('12','Tingkat beban tugas', d.prioritas) +
+        prow('13','Barang existing mencukupi kebutuhan?','Tidak — pengadaan baru diperlukan') +
+        prow('14','Jumlah barang sejenis yang ada','Tidak mencukupi kebutuhan periode berjalan')
+      )
+    : psection('B. Manajemen penunjang tugas PPK',
+        prow('9','Jumlah pegawai dalam unit kerja','Sesuai data kepegawaian aktif SPN Polda Jatim') +
+        prow('10','Tingkat beban tugas', d.prioritas)
+      );
+
+  const sectionC = isBarang
+    ? psection('C. Identifikasi barang yang telah tersedia',
+        prow('15','Kondisi / kelayakan barang', narasi.kondisiExisting || 'Sesuai data inventaris SPN Polda Jatim') +
+        prow('16','Lokasi / keberadaan barang', d.lokasi) +
+        prow('17','Sumber dana pengadaan existing','APBN T.A. sebelumnya')
+      )
+    : psection('C. Identifikasi pekerjaan existing',
+        prow('11','Lokasi pekerjaan yang dibutuhkan', d.lokasi) +
+        prow('12','Sumber dana existing','APBN T.A. sebelumnya')
+      );
+
+  const sectionD = psection('D. Identifikasi pasokan / konsolidasi',
+    isBarang
+      ? prow('18','Kemudahan memperoleh di pasaran', narasi.pasokan || 'Ya — tersedia di pasaran nasional') +
+        prow('19','Produsen / pelaku usaha yang mampu','Banyak — terdaftar di E-Katalog LKPP') +
+        prow('20','Kriteria barang','Produk Dalam Negeri / dipasarkan legal di Indonesia') +
+        prow('21','Persyaratan TKDN','Ya — diprioritaskan TKDN > 25%') +
+        prow('29','Pengadaan sejenis di kegiatan lain','Tidak') +
+        prow('30','Indikasi konsolidasi','Tidak direkomendasikan')
+      : prow('13','Pekerjaan sejenis di kegiatan lain','Tidak') +
+        prow('14','Indikasi konsolidasi','Tidak direkomendasikan')
+  );
+
+  const sectionE = isBarang ? psection('E. Persyaratan lain yang diperlukan',
+    prow('22','Cara pengiriman','Dikirim penyedia ke ' + d.lokasi) +
+    prow('23','Cara pengangkutan','Kendaraan pengangkut tertutup sesuai standar distribusi') +
+    prow('24','Cara pemasangan','Tidak diperlukan — barang siap pakai') +
+    prow('25','Cara penyimpanan','Gudang / ruang penyimpanan sesuai standar') +
+    prow('26','Cara pengoperasian','Manual — sesuai petunjuk penggunaan') +
+    prow('27','Kebutuhan pelatihan','Tidak') +
+    prow('28','Aspek pengadaan berkelanjutan', narasi.aspekBerlanjut || 'Diprioritaskan produk berTKDN dan ramah lingkungan')
+  ) : '';
+
+  const sectionJadwal = psection('Anggaran & jadwal pelaksanaan',
+    prow('—','Nilai pagu anggaran', d.paguFmt, true) +
+    prow('—','Sumber dana', d.sumber) +
+    prow('—','Metode pembayaran / jenis kontrak', d.pembayaran) +
+    prow('—','Jadwal pemilihan penyedia', d.blnPemilihan) +
+    prow('—','Jadwal penandatanganan kontrak', d.blnKontrak) +
+    prow('—','Tanggal pelaksanaan', d.tglMulai + ' s.d. ' + d.tglSelesai) +
+    prow('—','Lokasi pelaksanaan', d.lokasi) +
+    prow('—','Pemilihan penyedia oleh', d.pemilih) +
+    (d.persyaratan !== '—' ? prow('—','Persyaratan teknis', d.persyaratan) : '') +
+    (d.catatan !== '—' ? prow('—','Catatan', d.catatan) : '')
+  );
+
+  return `
+    <div class="preview-header">
+      <div class="preview-instansi">Kepolisian Negara Republik Indonesia · Daerah Jawa Timur · Sekolah Polisi Negara</div>
+      <div class="preview-judul">FORMULIR IDENTIFIKASI KEBUTUHAN ${d.jenis.toUpperCase()}</div>
+      <div class="preview-badges">
+        <span class="pbadge pbadge-gold">${d.jenis}</span>
+        ${d.rup !== '—' ? '<span class="pbadge pbadge-white">RUP: ' + escHtml(d.rup) + '</span>' : ''}
+        ${d.mak !== '—' ? '<span class="pbadge pbadge-white">MAK: ' + escHtml(d.mak) + '</span>' : ''}
+        <span class="pbadge pbadge-white">Prioritas: ${d.prioritas}</span>
+      </div>
+    </div>
+    <div class="preview-body">
+      ${psection('Identitas pengadaan',
+        prow('—','Satuan Kerja','SPN Polda Jatim') +
+        prow('—','Lokasi','Kabupaten Mojokerto') +
+        prow('—','Program', d.program) +
+        prow('—','Kegiatan', d.kegiatan) +
+        prow('—','Nama paket', d.nama, true) +
+        prow('—','Pihak pengguna', d.pengguna) +
+        prow('—','PPK','SAYEN VICTOR TARIGAN, S.T. — AKBP NRP 68050619')
+      )}
+      ${sectionA}
+      ${sectionB}
+      ${sectionC}
+      ${sectionD}
+      ${sectionE}
+      ${sectionJadwal}
+      <div class="ttd-grid">
+        <div>
+          <div class="ttd-role">Disetujui oleh</div>
+          <div class="ttd-label">Kuasa Pengguna Anggaran</div>
+          <div class="ttd-space"></div>
+          <div class="ttd-name">AGUS WIBOWO, S.I.K.</div>
+          <div class="ttd-rank">KOMISARIS BESAR POLISI NRP 7208075</div>
+        </div>
+        <div>
+          <div class="ttd-role">Ditetapkan oleh</div>
+          <div class="ttd-label">Pejabat Pembuat Komitmen</div>
+          <div class="ttd-space"></div>
+          <div class="ttd-name">SAYEN VICTOR TARIGAN, S.T.</div>
+          <div class="ttd-rank">AJUN KOMISARIS BESAR POLISI NRP 68050619</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function generatePreview() {
+  goStep(4);
+  const d = getFormData();
+  const container = document.getElementById('preview-container');
+  container.innerHTML = buildPreviewHTML(d, {});
+
+  if (d.apiKey) {
+    document.getElementById('btn-regen').style.display = 'inline-flex';
+    const narasi = await generateAINarasi(d);
+    aiNarasi = narasi;
+    container.innerHTML = buildPreviewHTML(d, narasi);
+  }
+}
+
+async function regenerateAI() {
+  const d = getFormData();
+  if (!d.apiKey) { alert('Masukkan Anthropic API key di langkah 3 untuk menggunakan fitur AI.'); return; }
+  document.getElementById('preview-container').innerHTML = buildPreviewHTML(d, {});
+  const narasi = await generateAINarasi(d);
+  aiNarasi = narasi;
+  document.getElementById('preview-container').innerHTML = buildPreviewHTML(d, narasi);
+}
+
+// ==================== DOWNLOAD DOCX ====================
+async function downloadDoc() {
+  const d = getFormData();
+  if (typeof docx === 'undefined') { alert('Library docx belum termuat. Coba refresh halaman.'); return; }
+  const {
+    Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+    AlignmentType, BorderStyle, WidthType, ShadingType, VerticalAlign
+  } = docx;
+
+  const W = 11906, M = 720, CW = W - M*2;
+  const bd = { style: BorderStyle.SINGLE, size: 4, color: '000000' };
+  const bds = { top: bd, bottom: bd, left: bd, right: bd };
+  const nb = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+  const nbs = { top: nb, bottom: nb, left: nb, right: nb };
+  const r = (t, bold=false, sz=20) => new TextRun({ text: String(t||''), bold, size: sz, font: 'Arial' });
+  const sp = () => new Paragraph({ children: [r('')] });
+  const hd = t => new Paragraph({ alignment: AlignmentType.CENTER, spacing:{before:28,after:28}, children:[r(t,true,20)] });
+  const noW = 580, qW = 4100, aW = CW - noW - qW;
+  const half = Math.floor(CW/2);
+
+  function brow(no, q, a, isHdr=false) {
+    if (isHdr) return new TableRow({ children: [
+      new TableCell({ borders:bds, columnSpan:3, width:{size:CW,type:WidthType.DXA},
+        shading:{fill:'D9D9D9',type:ShadingType.CLEAR}, margins:{top:60,bottom:60,left:100,right:100},
+        children:[new Paragraph({children:[r(no,true)]})] })
+    ]});
+    return new TableRow({ children: [
+      new TableCell({ borders:bds, width:{size:noW,type:WidthType.DXA}, margins:{top:55,bottom:55,left:80,right:80}, verticalAlign:VerticalAlign.CENTER,
+        children:[new Paragraph({alignment:AlignmentType.CENTER,children:[r(no)]})] }),
+      new TableCell({ borders:bds, width:{size:qW,type:WidthType.DXA}, margins:{top:55,bottom:55,left:100,right:100},
+        children:[new Paragraph({children:[r(q)]})] }),
+      new TableCell({ borders:bds, width:{size:aW,type:WidthType.DXA}, margins:{top:55,bottom:55,left:100,right:100},
+        children: String(a).split('\n').map(line => new Paragraph({children:[r(line)]})) }),
+    ]});
+  }
+
+  const isBarang = d.jenis === 'Barang';
+  const itemStr = items.length ? items.map((it,i)=>`${i+1}. ${it.nama} — ${it.jumlah} ${it.satuan}`).join('\n') : '—';
+
+  const rows = [];
+  if (isBarang) {
+    rows.push(brow('A. IDENTIFIKASI KEBUTUHAN BARANG','','',true));
+    rows.push(brow('1','Nama / jenis barang', d.nama));
+    rows.push(brow('2','Fungsi / kegunaan', d.fungsi));
+    rows.push(brow('3','Ukuran / kapasitas / spesifikasi', itemStr));
+    rows.push(brow('4','Jumlah barang yang diperlukan', items.length ? items.length+' jenis item / 1 paket' : '—'));
+    rows.push(brow('5','Waktu pemanfaatan barang', d.tglMulai+' s.d. '+d.tglSelesai));
+    rows.push(brow('6','Pihak pengguna / pengelola', d.pengguna));
+    rows.push(brow('7','Total perkiraan waktu pengadaan', d.tglMulai+' s.d. '+d.tglSelesai));
+    rows.push(brow('8','Terdapat di E-Katalog LKPP', d.ekatalog));
+    rows.push(brow('9','Tingkat prioritas', d.prioritas));
+    rows.push(brow('10','Perkiraan biaya', d.paguFmt+(d.pagu?'\n('+d.paguTerbilang+')':'')));
+    rows.push(brow('B. DALAM RANGKA MENUNJANG TUGAS DAN FUNGSI ORGANISASI','','',true));
+    rows.push(brow('11','Jumlah pegawai dalam unit kerja','Sesuai data kepegawaian aktif SPN Polda Jatim'));
+    rows.push(brow('12','Tingkat beban tugas dan tanggung jawab', d.prioritas));
+    rows.push(brow('13','Barang existing mencukupi kebutuhan?','Tidak — pengadaan baru diperlukan'));
+    rows.push(brow('14','Jumlah barang sejenis yang ada','Tidak mencukupi kebutuhan periode berjalan'));
+    rows.push(brow('C. IDENTIFIKASI BARANG YANG TELAH TERSEDIA / DIMILIKI / DIKUASAI','','',true));
+    rows.push(brow('15','Kondisi / kelayakan barang', aiNarasi.kondisiExisting||'Sesuai data inventaris SPN Polda Jatim'));
+    rows.push(brow('16','Lokasi / keberadaan barang', d.lokasi));
+    rows.push(brow('17','Sumber dana pengadaan existing','APBN T.A. sebelumnya'));
+    rows.push(brow('D. IDENTIFIKASI PASOKAN (SUPPLY) BARANG','','',true));
+    rows.push(brow('18','Kemudahan memperoleh di pasaran', aiNarasi.pasokan||'Ya — tersedia di pasaran nasional'));
+    rows.push(brow('19','Produsen / pelaku usaha yang mampu','Banyak — terdaftar di E-Katalog LKPP'));
+    rows.push(brow('20','Kriteria barang','Produk Dalam Negeri / dipasarkan legal di Indonesia'));
+    rows.push(brow('21','Persyaratan TKDN','Ya — diprioritaskan TKDN > 25%'));
+    rows.push(brow('E. PERSYARATAN LAIN YANG DIPERLUKAN','','',true));
+    rows.push(brow('22','Cara pengiriman','Dikirim penyedia ke '+d.lokasi));
+    rows.push(brow('23','Cara pengangkutan','Kendaraan pengangkut tertutup sesuai standar distribusi'));
+    rows.push(brow('24','Cara pemasangan','Tidak diperlukan — barang siap pakai'));
+    rows.push(brow('25','Cara penyimpanan','Gudang / ruang penyimpanan sesuai standar'));
+    rows.push(brow('26','Cara pengoperasian','Manual — sesuai petunjuk penggunaan'));
+    rows.push(brow('27','Kebutuhan pelatihan','Tidak'));
+    rows.push(brow('28','Aspek pengadaan berkelanjutan', aiNarasi.aspekBerlanjut||'Diprioritaskan produk berTKDN dan ramah lingkungan'));
+    rows.push(brow('F. KONSOLIDASI PENGADAAN BARANG','','',true));
+    rows.push(brow('29','Terdapat pengadaan sejenis pada kegiatan lain','Tidak'));
+    rows.push(brow('30','Indikasi konsolidasi atas pengadaan barang','Tidak direkomendasikan'));
+  } else {
+    rows.push(brow('A. IDENTIFIKASI KEBUTUHAN PEKERJAAN JASA LAINNYA','','',true));
+    rows.push(brow('1','Nama / jenis pengadaan jasa lainnya', d.nama));
+    rows.push(brow('2','Kebutuhan rutin tahunan','Ya'));
+    rows.push(brow('3','Perkiraan masa pekerjaan', d.tglMulai+' s.d. '+d.tglSelesai));
+    rows.push(brow('4','Ruang lingkup kegiatan pekerjaan', aiNarasi.ruangLingkup||d.fungsi));
+    rows.push(brow('5','Fungsi / kegunaan', d.fungsi));
+    rows.push(brow('6','Kompetensi / spesifikasi teknis', d.persyaratan));
+    rows.push(brow('7','Terdapat di E-Katalog LKPP', d.ekatalog));
+    rows.push(brow('8','Perkiraan total biaya yang dibutuhkan', d.paguFmt+(d.pagu?'\n('+d.paguTerbilang+')':'')));
+    rows.push(brow('B. IDENTIFIKASI MANAJEMEN PENUNJANG TUGAS DAN FUNGSI PPK','','',true));
+    rows.push(brow('9','Jumlah pegawai dalam unit kerja','Sesuai data kepegawaian aktif SPN Polda Jatim'));
+    rows.push(brow('10','Tingkat beban tugas dan tanggung jawab', d.prioritas));
+    rows.push(brow('C. IDENTIFIKASI PEKERJAAN YANG TELAH DILAKUKAN','','',true));
+    rows.push(brow('11','Lokasi pekerjaan yang dibutuhkan', d.lokasi));
+    rows.push(brow('12','Sumber dana pengadaan existing','APBN T.A. sebelumnya'));
+    rows.push(brow('D. KONSOLIDASI PENGADAAN PEKERJAAN','','',true));
+    rows.push(brow('13','Terdapat pengadaan pekerjaan sejenis pada kegiatan lain','Tidak'));
+    rows.push(brow('14','Indikasi konsolidasi atas pengadaan pekerjaan','Tidak direkomendasikan'));
+  }
+
+  function infoRow(label, val) {
+    return new TableRow({ children: [
+      new TableCell({ borders:nbs, width:{size:2400,type:WidthType.DXA}, children:[new Paragraph({children:[r(label)]})] }),
+      new TableCell({ borders:nbs, width:{size:180,type:WidthType.DXA}, children:[new Paragraph({children:[r(':')]})] }),
+      new TableCell({ borders:nbs, width:{size:CW-2580,type:WidthType.DXA}, children:[new Paragraph({children:[r(val)]})] }),
+    ]});
+  }
+
+  const doc = new Document({
+    sections: [{
+      properties: { page: { size:{width:W,height:16838}, margin:{top:M,right:M,bottom:M,left:M} } },
+      children: [
+        hd('KEPOLISIAN NEGARA REPUBLIK INDONESIA'),
+        hd('DAERAH JAWA TIMUR'),
+        hd('SEKOLAH POLISI NEGARA'),
+        sp(),
+        hd('FORMULIR IDENTIFIKASI KEBUTUHAN ' + d.jenis.toUpperCase()),
+        sp(),
+        new Table({ width:{size:CW,type:WidthType.DXA}, columnWidths:[2400,180,CW-2580], rows: [
+          infoRow('Satuan Kerja','SPN Polda Jatim'),
+          infoRow('Lokasi','Kabupaten Mojokerto'),
+          infoRow('Pembuat Komitmen',''),
+          infoRow('Nama','SAYEN VICTOR TARIGAN, S.T.'),
+          infoRow('Pangkat','AKBP'),
+          infoRow('NRP','68050619'),
+          infoRow('Program', d.program),
+          infoRow('Kegiatan', d.kegiatan),
+          infoRow('Kode MAK RKA-KL', d.mak),
+        ]}),
+        sp(),
+        new Table({ width:{size:CW,type:WidthType.DXA}, columnWidths:[noW,qW,aW], rows: [
+          new TableRow({ children: [
+            new TableCell({ borders:bds, width:{size:noW,type:WidthType.DXA}, shading:{fill:'BDD7EE',type:ShadingType.CLEAR}, margins:{top:60,bottom:60,left:100,right:100}, children:[new Paragraph({alignment:AlignmentType.CENTER,children:[r('NO.',true)]})] }),
+            new TableCell({ borders:bds, width:{size:qW,type:WidthType.DXA}, shading:{fill:'BDD7EE',type:ShadingType.CLEAR}, margins:{top:60,bottom:60,left:100,right:100}, children:[new Paragraph({alignment:AlignmentType.CENTER,children:[r('PERTANYAAN',true)]})] }),
+            new TableCell({ borders:bds, width:{size:aW,type:WidthType.DXA}, shading:{fill:'BDD7EE',type:ShadingType.CLEAR}, margins:{top:60,bottom:60,left:100,right:100}, children:[new Paragraph({alignment:AlignmentType.CENTER,children:[r('JAWABAN',true)]})] }),
+          ]}),
+          ...rows
+        ]}),
+        sp(), sp(),
+        new Table({ width:{size:CW,type:WidthType.DXA}, columnWidths:[half,half], rows: [
+          new TableRow({ children: [
+            new TableCell({ borders:nbs, width:{size:half,type:WidthType.DXA}, children:[
+              new Paragraph({alignment:AlignmentType.CENTER,children:[r('Disetujui Oleh')]}),
+              new Paragraph({alignment:AlignmentType.CENTER,children:[r('Kuasa Pengguna Anggaran')]}),
+            ]}),
+            new TableCell({ borders:nbs, width:{size:half,type:WidthType.DXA}, children:[
+              new Paragraph({alignment:AlignmentType.CENTER,children:[r('Mojokerto,        April 2026')]}),
+              new Paragraph({alignment:AlignmentType.CENTER,children:[r('Ditetapkan Oleh :')]}),
+              new Paragraph({alignment:AlignmentType.CENTER,children:[r('Pejabat Pembuat Komitmen')]}),
+            ]}),
+          ]}),
+          new TableRow({ children: [
+            new TableCell({borders:nbs,width:{size:half,type:WidthType.DXA},children:[new Paragraph({children:[]})]}),
+            new TableCell({borders:nbs,width:{size:half,type:WidthType.DXA},children:[new Paragraph({children:[]})]}),
+          ]}),
+          new TableRow({ children: [
+            new TableCell({borders:nbs,width:{size:half,type:WidthType.DXA},children:[new Paragraph({children:[]})]}),
+            new TableCell({borders:nbs,width:{size:half,type:WidthType.DXA},children:[new Paragraph({children:[]})]}),
+          ]}),
+          new TableRow({ children: [
+            new TableCell({ borders:nbs, width:{size:half,type:WidthType.DXA}, children:[
+              new Paragraph({alignment:AlignmentType.CENTER,children:[r('AGUS WIBOWO, S.I.K.',true)]}),
+              new Paragraph({alignment:AlignmentType.CENTER,children:[r('KOMISARIS BESAR POLISI NRP 7208075')]}),
+            ]}),
+            new TableCell({ borders:nbs, width:{size:half,type:WidthType.DXA}, children:[
+              new Paragraph({alignment:AlignmentType.CENTER,children:[r('SAYEN VICTOR TARIGAN, S.T.',true)]}),
+              new Paragraph({alignment:AlignmentType.CENTER,children:[r('AJUN KOMISARIS BESAR POLISI NRP 68050619')]}),
+            ]}),
+          ]}),
+        ]}),
+      ]
+    }]
+  });
+
+  const blob = await Packer.toBlob(doc);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const safeName = d.nama.substring(0,40).replace(/[^a-zA-Z0-9 ]/g,'').trim().replace(/\s+/g,'_');
+  a.download = `Form_Identifikasi_${d.jenis.replace(/\s/g,'_')}_${safeName || 'PBJ'}.docx`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
